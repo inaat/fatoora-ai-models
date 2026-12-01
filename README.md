@@ -22,6 +22,20 @@ download them directly with no conversion step. Runs with llama.cpp (language mo
   stays F32. Tencent's MGVB layer and task heads are not included.
 - Use with llama.cpp at commit `37b0f9c36ae910c5a445b3934e840084ebc9b132` (the commit WePocketModel pins).
 
+## Pashto speech model (release `whisper-ps-v1`)
+
+| File | Size | What |
+|---|---|---|
+| `ggml-pashto-medium-q5_0.bin` | 514 MB | Pashto speech to text for whisper.cpp, **modified**: see below |
+
+- Source: [Nasimbahar/pashto-ghag-whisper-medium-asr](https://huggingface.co/Nasimbahar/pashto-ghag-whisper-medium-asr)
+  ("Pashto Ghag", a fine-tune of openai/whisper-medium on 54 hours of Pashto speech), commit
+  `ed20e00d47d0852ed24f07b4370c0bdac2e5f241`, license Apache 2.0 (model card).
+- Changes: converted from `model.safetensors` to whisper.cpp's model format (weights renamed to whisper.cpp's
+  names; mel filters and vocabulary from the stock multilingual Whisper model, which this fine-tune shares), then
+  quantized to q5_0 with whisper.cpp. sha256 `3c72b6a2533ab78f61af9939e25031190a31549f08b44160a58070e66cc26282`.
+- License: Apache License 2.0 ([LICENSE-Apache-2.0.txt](LICENSE-Apache-2.0.txt)); the weights belong to their author.
+
 ## License
 
 Apache License 2.0, see [LICENSE](LICENSE) (Tencent's license file, unchanged). Copyright (C) 2026 Tencent.
